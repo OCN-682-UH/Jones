@@ -60,3 +60,24 @@ modelplot(models) +
   scale_color_manual(values=wes_palette("Darjeeling1"))
 
 ## Using many models with purrr, dplyr, and broom
+models  <- penguins |>    
+  nest(.by = species) |>                                                   # Nest all the data by species
+  mutate(fit = map(data, ~ lm(bill_length_mm ~ body_mass_g, data = .x)))   # Create one model per species
+models
+models$fit                          # Shows you each of the three models
+results <- models |>
+  mutate(coeffs=map(fit,tidy)) |>
+  select(species,coeffs) |>         # Only keep the coefficients
+  unnest(cols = coeffs)             # Put it back in a dataframe
+results
+
+## Modeling with tidymodels
+lm_mod <- linear_reg() |>                                               # Specify the functional form of the model
+  set_engine("lm") |>                                                   # Set the engine for the type of linear regression
+  fit(bill_length_mm ~ bill_depth_mm * species, data = penguins) |>     # Add the model fit
+  tidy(conf.int = TRUE) |>                                              # Tidy the output and add 95% confidence intervals
+  filter(term != "(Intercept)") |>                                      # The intercept dwarfs the other terms
+  ggplot(aes(x = estimate, y = term)) +                                 # Pipe the model into a ggplot
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_point() +
+  geom_errorbar(aes(xmin = conf.low, xmax = conf.high), width = 0.1)
