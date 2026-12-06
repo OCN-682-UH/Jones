@@ -2,8 +2,6 @@
 
 This ReadMe contains all of the links to further reading for coding packages and tools we learned in Nyssa's OCN 682 class at UH in Fall 2026.  
 
-![Prince loves R](PrinceLovesR.jpeg)
-
 ## Kōkua and Tips to Remember
 * Pull Add Commit Push - “Please Always Carry Pizza,” an acrostic to remember the order of steps to get and send code and data from GitHub to R Studio 
 * Ask R for help using `?function`  
@@ -105,3 +103,5 @@ This ReadMe contains all of the links to further reading for coding packages and
     * Tidy model results so they are easier to view and extract
 
 ### Happy coding, everyone!
+
+![Prince loves R](PrinceLovesR.jpeg)
