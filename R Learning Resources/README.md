@@ -1,6 +1,6 @@
 # R Resources from OCN 682
 
-This markdown document contains all of the links to further reading for coding packages and tools we learned in Nyssa's OCN 682 class at UH in Fall 2026.  
+This ReadMe contains all of the links to further reading for coding packages and tools we learned in Nyssa's OCN 682 class at UH in Fall 2026.  
 
 ![Prince loves R](PrinceLovesR.jpeg)
 
@@ -47,7 +47,7 @@ This markdown document contains all of the links to further reading for coding p
 #### ggplot2 advanced plotting
 * [patchwork](https://patchwork.data-imaginist.com/articles/patchwork.html)
     * Basics of using patchwork to combine and arrange your ggplots
-* [ggrepel])(https://ggrepel.slowkow.com/articles/examples.html)
+* [ggrepel](https://ggrepel.slowkow.com/articles/examples.html)
     * Code for using ggrepel with ggplot2
 * [gganimate](https://gganimate.com/index.html)
     * Code for using gganimate to animate your ggplots over time
